@@ -15,7 +15,7 @@ food ordered.
 ## 3. Main Features
 
 - Food order input
-- Addition
+- Addition all the food items
 - Display total bill
 - Adjust menu
 
@@ -70,4 +70,17 @@ Application link:
 
 - Doesn't have a discount function.
 - Does not store previous bill results.
-- The customer review section doesn't have option to comment. 
+- The customer review section doesn't have option to comment.
+
+## 11. Future Improvements
+
+- Add discount function.
+- Add a comment feature for the customers to give reveiws.
+- Store data of all the bills.
+
+## 12. Maintenance
+
+- Fix reported errors.
+- Test new features before deployment.
+- Commit application updates to GitHub.
+- Monitor application performance.
