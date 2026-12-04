@@ -88,7 +88,7 @@ deactivate
 The application is hosted on Streamlit Community Cloud.
 
 
-Application link:
+Application link: https://food-ordering-app-gmovhjwczw7buyuciwzizz.streamlit.app/
 
 ## 10. Limitations
 
