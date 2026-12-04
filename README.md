@@ -6,13 +6,13 @@ adjust food menu and calculates the total price of the food ordered
 through a user-friendly interface.
 
 
-## 2. Project Purpose
+## 1. Project Purpose
 
 The purpose of this application is to provide a simply tool for
 ordering food, adjusting menu and calculate the total price of the
 food ordered.
 
-## 3. Main Features
+## 2. Main Features
 
 - Food order input
 - Addition all the food items
@@ -20,7 +20,7 @@ food ordered.
 - Adjust menu
 
 
-## 4. Technical Requirements
+## 3. Technical Requirements
 
 - Programming language: Python
 - User interface: Streamlit
@@ -28,6 +28,35 @@ food ordered.
 - Development environment: GitHub
 - Version control: GitHub
 - Hosting platform: Streamlit Community Cloud
+
+## 4 Development Setup
+
+### 1. Create a virtual environment
+```bash
+python3 -m venv .venv
+```
+
+### 2. Activate the environment
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+```bash
+streamlit run app.py
+```
+
+### Deactivate the environment
+```bash
+deactivate
+```
+
+**Note:** The `.venv/` directory should be excluded from Git using `.gitignore`.
 
 ## 5. Installation Instrucations
 
