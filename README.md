@@ -29,7 +29,13 @@ food ordered.
 - Version control: GitHub
 - Hosting platform: Streamlit Community Cloud
 
-## 4 Development Setup
+## 4. Installation Instructions
+
+1. Install Python 3.
+2. Clone or download the GitHub repository.
+3. Open the project folder in a terminal.
+
+## 5. Development Setup
 
 ### 1. Create a virtual environment
 ```bash
@@ -46,34 +52,23 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+**Note:** The `.venv/` directory should be excluded from Git using `.gitignore`.
+
+## 6. How to Run
+
+Ensure your virtual environment is activated, then run:
+
 ```bash
 streamlit run app.py
 ```
 
-### Deactivate the environment
+The application will open in your web browser.
+
+To deactivate the virtual environment when finished:
+
 ```bash
 deactivate
 ```
-
-**Note:** The `.venv/` directory should be excluded from Git using `.gitignore`.
-
-## 5. Installation Instrucations
-
-1. Install Python.
-2. Download or clone the GitHub repository.
-3. Open the project folder.
-4. Install the required libraries using:
-
-   pip install -r requirement.txt
-
-## 6. Running the Application
-
-Run the following command in the terminal:
-
-  streamlit run app.py
-
-The application will open in a web browser.
 
 ## 7. How to Use the Application
 
