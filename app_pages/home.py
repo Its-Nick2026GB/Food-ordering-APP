@@ -16,7 +16,7 @@ PAGE_INFO = {
     "html_title": "The Sluagh",
     "icon": "🧟‍♀️",
     "page_title": "Welcome to The Sluagh",
-    "header_text": "Great food, Fast delivery, a Horrible price..",
+    "header_text": "Great food, Fast delivery, At a Horrible price..",
     "header_image": "assets/images/Logo_transparent_BG.png"
 }
 
