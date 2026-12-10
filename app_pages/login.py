@@ -22,4 +22,8 @@ with register_tab:
     confirm_password = st.text_input(
         "Confirm password", type="password", key="confirm_password"
     )
-    st.button("Register", key="register_button")
+    if st.button("Register", key="register_button"):
+        if new_password == confirm_password:
+            st.success("Passwords match! Registration can continue.")
+        else:
+            st.error("Passwords do not match. Please try again.")
