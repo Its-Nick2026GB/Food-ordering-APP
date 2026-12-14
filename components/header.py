@@ -9,14 +9,22 @@ import streamlit as st
 from database.users import is_authenticated, get_user_role, logout_user
 
 def render_header(page_info):
-
+    ROLE_ICONS = {
+        "admin": ":material/admin_panel_settings:",
+        "kitchen": ":material/skillet:",
+        "customer": ":material/person:"
+    }
     # User login/logout
     if page_info["html_title"] != "The Slaugh - Login/Register":
         with st.container(horizontal=True):
             st.space("stretch")
             if is_authenticated():
+                # get role and icon
+                role = get_user_role()
+                icon = ROLE_ICONS.get(role, ":material/person:")
                 # welcome message & logout button
-                st.write(f"Hello, {st.session_state["username"]}")
+                st.write(f"Hello, {st.session_state['username']}!")
+                st.badge(f"{ROLE_ICONS.get(role)} {role.capitalize()}", color="violet")
                 if st.button("Logout", type="primary"):
                     logout_user()
                     st.rerun()

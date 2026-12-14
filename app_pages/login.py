@@ -2,6 +2,7 @@
 import streamlit as st
 from components.page_setup import setup_page
 from components.header import render_header
+from database.users import is_authenticated, get_user_role, logout_user, authenticate_user
 
 
 # Page info for setup
@@ -23,21 +24,46 @@ div[data-testid="stLayoutWrapper"] {
 </style>
 """, unsafe_allow_html=True)
 
-# Login Page
+# Variables
+ROLE_ICONS = {
+    "admin": ":material/admin_panel_settings:",
+    "kitchen": ":material/skillet:",
+    "customer": ":material/person:"
+}
 
+# Login Page
 with st.container(width=400, horizontal_alignment="center"):
     setup_page(PAGE_INFO)
-    render_header(PAGE_INFO)
+    if not is_authenticated(): render_header(PAGE_INFO)
+
+    if is_authenticated(): 
+        role = get_user_role()
+        icon = ROLE_ICONS.get(role, ":material/person:")
+        # welcome message & logout button
+        st.subheader(f"Hello, {st.session_state['username']}!", text_alignment="center")
+        st.badge(f"{ROLE_ICONS.get(role)} {role.capitalize()}", color="violet")
+        if st.button("Logout", type="primary"):
+            logout_user()
+            st.rerun()
+        st.stop()
 
     login_tab, register_tab = st.tabs(["Login", "Register"])
-
+    
     with login_tab:
         st.subheader("Login")
-        email = st.text_input("Username", key="login_username")
-        password = st.text_input(
-            "Password", type="password", key="login_password"
-        )
-        st.button("Login", key="login_button")
+        with st.form("login_form"):
+            username = st.text_input("Username", key="login_username")
+            password = st.text_input(
+                "Password", type="password", key="login_password"
+            )
+            submitted = st.form_submit_button("Login")
+
+        if submitted:
+            if not authenticate_user(username, password):
+                st.error("Login failed. Please try again.")
+            else: 
+                st.rerun()
+
 
     with register_tab:
         st.subheader("Create an Account")

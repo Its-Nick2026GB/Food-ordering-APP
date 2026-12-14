@@ -10,7 +10,7 @@ ALLOWED_ROLES = frozenset({"customer", "admin", "kitchen"})
 # Seed users for demo. 
 SEED_USERS = (
     {"username":"Manager", "email": "mrkrabs@example.com", "password": "number1Boss", "role": "admin"},
-    {"username":"Kitchen", "email": "kitchen@example.com", "password": "imready", "role": "kitchen"},
+    {"username":"Chef", "email": "kitchen@example.com", "password": "imready", "role": "kitchen"},
     {"username":"Patrick-Star", "email": "pstar1999@example.com", "password": "spongebob", "role": "customer"},
 
 )
@@ -153,6 +153,21 @@ def get_user(username: str):
 
     return result
 
+def authenticate_user(username: str, password: str) -> bool:
+    """
+    Takes user supplied inputs, checks against db, and logs them in
+
+    Args:
+        username (str): user supplied username.
+        password (str): user supplied password.
+
+    Returns:
+        bool: True if authenticated and logged in, otherwise False
+    """
+    if not verify_password(username, password):
+        return False
+    login_user(get_user(username))
+    return True
 
 def login_user(user: tuple) -> None:
     user_id, username, email, role = user
