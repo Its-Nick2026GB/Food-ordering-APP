@@ -49,5 +49,10 @@ with st.container(width=400, horizontal_alignment="center"):
         confirm_password = st.text_input(
             "Confirm password", type="password", key="confirm_password"
         )
-        st.button("Register", key="register_button")
+        # check password inputs match
+        if st.button("Register", key="register_button"):
+            if new_password == confirm_password:
+                st.success("Passwords match! Registration can continue.")
+            else:
+                st.error("Passwords do not match. Please try again.")
 
