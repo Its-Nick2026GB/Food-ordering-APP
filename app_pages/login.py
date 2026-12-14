@@ -4,7 +4,7 @@ from components.page_setup import setup_page
 from components.header import render_header
 
 
-# left, center, right = st.columns([1, 2, 1])
+# Page info for setup
 PAGE_INFO = {
     "html_title": "The Slaugh - Login/Register",
     "icon": "🧟‍♀️",
@@ -12,6 +12,8 @@ PAGE_INFO = {
     "header_text": "Please log in or create an account to continue.",
     "header_image": ""
 }
+
+# Custom CSS to Fix layout issue
 
 st.markdown("""
 <style>
@@ -21,11 +23,11 @@ div[data-testid="stLayoutWrapper"] {
 </style>
 """, unsafe_allow_html=True)
 
+# Login Page
+
 with st.container(width=400, horizontal_alignment="center"):
     setup_page(PAGE_INFO)
     render_header(PAGE_INFO)
-    # st.title("Welcome to Our Food Ordering App")
-    # st.write("Please log in or create an account to continue.")
 
     login_tab, register_tab = st.tabs(["Login", "Register"])
 
