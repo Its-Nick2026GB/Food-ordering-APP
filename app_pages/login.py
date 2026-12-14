@@ -33,7 +33,7 @@ with st.container(width=400, horizontal_alignment="center"):
 
     with login_tab:
         st.subheader("Login")
-        email = st.text_input("Email address", key="login_email")
+        email = st.text_input("username", key="login_username")
         password = st.text_input(
             "Password", type="password", key="login_password"
         )
