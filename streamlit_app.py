@@ -1,4 +1,5 @@
 import streamlit as st
+from database.setup import setup_db
 
 # Page configuration
 st.set_page_config(
@@ -6,6 +7,11 @@ st.set_page_config(
     page_icon="🍔",
     layout="wide"
 )
+
+# Database initialisation
+conn = setup_db()
+st.session_state["db"] = conn
+
 # Setup App Pages
 page = st.navigation(
     [
