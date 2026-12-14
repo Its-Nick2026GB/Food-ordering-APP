@@ -6,8 +6,25 @@ takes PAGE_INFO from calling page and outputs a header.
 """
 
 import streamlit as st
+from database.users import is_authenticated, get_user_role, logout_user
 
 def render_header(page_info):
+
+    # User login/logout
+    if page_info["html_title"] != "The Slaugh - Login/Register":
+        with st.container(horizontal=True):
+            st.space("stretch")
+            if is_authenticated():
+                # welcome message & logout button
+                st.write(f"Hello, {st.session_state["username"]}")
+                if st.button("Logout", type="primary"):
+                    logout_user()
+                    st.rerun()
+            else: 
+                # login button
+                if st.button("Login", type="secondary"):
+                    st.switch_page("app_pages/login.py")
+
     # Application title
     st.title(page_info["page_title"], text_alignment="center", width="stretch")
 
