@@ -1,5 +1,6 @@
 import streamlit as st
 from hashlib import pbkdf2_hmac
+import hmac
 import os
 
 # Variables
@@ -45,17 +46,19 @@ def create_users_table():
     """)
     conn.commit()
 
-def hash_password(password):
+def hash_password(password, salt: bytes = None):
     """
     Hash a password using PBKDF2-HMAC-SHA256.
 
     Args:
         password (str): Plaintext password to hash.
+        salt (bytes): optional salt.
 
     Returns:
         tuple: Random salt and resulting password hash.
     """
-    salt = os.urandom(16)
+    if salt is None:
+        salt = os.urandom(16)
 
     password_hash = pbkdf2_hmac(
         "sha256",
@@ -100,10 +103,10 @@ def user_exists(username: str) -> bool:
     """
     Check whether username already exist on 'users' table.
 
-    Args: 
+    Args:
         username (str): Username to check.
 
-    Returns: 
+    Returns:
         bool: True means it exists, False means it doesn't.
     """
     conn = get_db()
@@ -113,6 +116,64 @@ def user_exists(username: str) -> bool:
     ).fetchone()
     
     return result is not None
+
+def verify_password(username: str, password: str) -> bool:
+    """
+    Verifies supplied credentials against database.
+
+    Args:
+        username (str): username supplied by user.
+        password (str): userland supplied by user.
+
+    Returns:
+        bool: True if hashed passwords match user in db, otherwise False.
+    """
+    if not user_exists(username):
+        return False
+    
+    conn = get_db()
+
+    # get stored salt and hash for that username
+    result = conn.execute(
+        "SELECT password_salt, password_hash FROM users WHERE username = ?", (username,)
+    ).fetchone()
+    salt, stored_hash = result
+
+    new_hash = hash_password(password, salt)
+
+    return hmac.compare_digest(new_hash[1], stored_hash)
+
+def get_user(username: str):
+    conn = get_db()
+
+    result = conn.execute(
+        "SELECT id, username, email, role FROM users WHERE username = ?",
+        (username,)
+    ).fetchone()
+
+    return result
+
+
+def login_user(user: tuple) -> None:
+    user_id, username, email, role = user
+
+    st.session_state["authenticated"] = True
+    st.session_state["user_id"] = user_id
+    st.session_state["username"] = username
+    st.session_state["role"] = role
+
+def logout_user() -> None:
+    st.session_state["authenticated"] = False
+    st.session_state.pop("user_id", None)
+    st.session_state.pop("username", None)
+    st.session_state.pop("role", None)
+
+def is_authenticated() -> bool:
+    return st.session_state.get("authenticated", False)
+
+def get_user_role() -> str | None:
+    return st.session_state.get("role")
+    
 
 def seed_users(users: tuple) -> None:
     """
