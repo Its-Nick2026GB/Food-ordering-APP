@@ -11,7 +11,6 @@ st.markdown(
 """,
     unsafe_allow_html=True,
 )
-
 @st.fragment
 def render_menu_item(item: dict) -> None:
     """
