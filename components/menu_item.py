@@ -1,16 +1,6 @@
 import streamlit as st
+from components.basket import add_to_basket, remove_from_basket, get_basket
 
-# fix small text in item qty
-st.markdown(
-    """
-<style>
-[class*="st-key-menu_item_qty_"] p{
-    font-size: 1.5em !important;
-}
-</style>
-""",
-    unsafe_allow_html=True,
-)
 @st.fragment
 def render_menu_item(item: dict) -> None:
     """
@@ -28,8 +18,9 @@ def render_menu_item(item: dict) -> None:
     Returns:
         None
     """
-    with st.container(border=True):
-        st.image(item["image"])
+    basket = get_basket()
+    with st.container(border=True, key=f"menu_item_{item['id']}"):
+        st.image(item["image"], width="stretch")
         st.subheader(item["name"])
         st.write(item["desc"])
         st.write(f"£{item['price']:.2f}")
@@ -39,28 +30,51 @@ def render_menu_item(item: dict) -> None:
         if key not in st.session_state:
             st.session_state[key] = 0
 
-        col_minus, col_qty, col_plus = st.columns([1, 1, 1])
-
-        with col_minus:
+        with st.container(horizontal=True, vertical_alignment="center"):
             if st.button("➖", key=f"minus_{item['id']}"):
-                decrement(key)
-                # fixes unresponsive button
-                st.rerun(scope="fragment")
+                if st.session_state[key] > 0:
+                    st.session_state["_toast"] = (f"{item['name']} removed from basket", "❌")
+                decrement(key, item)
 
-        with col_qty:
-            with st.container(key=f"menu_item_qty_{item['id']}"):
-                st.write(st.session_state[key])
+            st.space("stretch")
 
-        with col_plus:
+            with st.container(key=f"menu_item_qty_{item['id']}", width="content"):
+                basket = get_basket()
+                quantity = sum(1 for basket_item in basket if basket_item["id"] == item["id"])
+                st.write(quantity)
+
+            st.space("stretch")
+
             if st.button("➕", key=f"plus_{item['id']}"):
-                increment(key)
-                # fixes unresponsive button
-                st.rerun(scope="fragment")
+                st.session_state["_toast"] = (f"{item['name']} added to basket", "🥡")
+                increment(key, item)
+                
 
-def decrement(key):
+def decrement(key, item):
     st.session_state[key] = max(0, st.session_state[key] - 1)
+    remove_from_basket(item)
 
-def increment(key):
+def increment(key, item):
     st.session_state[key] += 1
+    add_to_basket(item)
        
-    
+# components/menu_item.py
+MENU_ITEM_CSS = """
+<style>
+[class*="st-key-menu_item_qty_"] p { font-size: 1.5em !important; }
+div[class*="st-key-menu_item_"]:not([class*="st-key-menu_item_qty_"]) {
+    box-sizing: border-box;
+    //width: 100%;
+    //max-width: 350px;
+    //min-width: 280px;
+}
+div[class*="st-key-menu_item_"] img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+</style>
+"""
+
+def inject_menu_item_css() -> None:
+    st.markdown(MENU_ITEM_CSS, unsafe_allow_html=True)    

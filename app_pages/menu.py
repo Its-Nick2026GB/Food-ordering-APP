@@ -7,8 +7,8 @@ Allows users to add food to basket and order
 """
 import streamlit as st
 from components.header import render_header
-from components.page_setup import setup_page
-from components.menu_item import render_menu_item
+from components.menu_item import render_menu_item, inject_menu_item_css
+from components.basket import render_basket, init_basket
 
 # Page setup
 PAGE_INFO = {
@@ -18,9 +18,15 @@ PAGE_INFO = {
     "header_text": "Cooked using quality fresh ingredients everyday!",
     "header_image": "",
 }
-
-setup_page(PAGE_INFO)
+# fix layout issue by not calling setup_page
+st.set_page_config(
+        page_title=PAGE_INFO["html_title"],
+        page_icon=PAGE_INFO["icon"],
+        layout="wide",
+    )
 render_header(PAGE_INFO)
+init_basket()
+inject_menu_item_css()
 
 # hardcoded menu items for testing
 
@@ -34,11 +40,18 @@ menu_items = (
 # Page content
 
 # render menu items
+grid = st.grid("auto", min_column_width=260)
+
 for item in menu_items:
-    render_menu_item(item)
+    with grid.cell():
+        render_menu_item(item)
 
-# spacer for sticky basket element, (so it does not cover menu items)
+# spacer so the sticky basket doesn't cover the last row
+st.markdown("<div style='height: 140px'></div>", unsafe_allow_html=True)
 
+# basket
+render_basket()
 
-
-# col1, col2, col3 = st.columns(3)
+if "_toast" in st.session_state:
+    msg, icon = st.session_state.pop("_toast")
+    st.toast(msg, icon=icon)
