@@ -1,9 +1,13 @@
-
 import streamlit as st
-from components.page_setup import setup_page
-from components.header import render_header
-from database.users import is_authenticated, get_user_role, logout_user, authenticate_user
 
+from components.header import render_header
+from components.page_setup import setup_page
+from database.users import (
+    authenticate_user,
+    get_user_role,
+    is_authenticated,
+    logout_user,
+)
 
 # Page info for setup
 PAGE_INFO = {
@@ -11,32 +15,36 @@ PAGE_INFO = {
     "icon": "🧟‍♀️",
     "page_title": "Welcome to Our Food Ordering App",
     "header_text": "Please log in or create an account to continue.",
-    "header_image": ""
+    "header_image": "",
 }
 
 # Custom CSS to Fix layout issue
 
-st.markdown("""
+st.markdown(
+    """
 <style>
 div[data-testid="stLayoutWrapper"] {
     margin-inline: auto;
 }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 # Variables
 ROLE_ICONS = {
     "admin": ":material/admin_panel_settings:",
     "kitchen": ":material/skillet:",
-    "customer": ":material/person:"
+    "customer": ":material/person:",
 }
 
 # Login Page
 with st.container(width=400, horizontal_alignment="center"):
     setup_page(PAGE_INFO)
-    if not is_authenticated(): render_header(PAGE_INFO)
+    if not is_authenticated():
+        render_header(PAGE_INFO)
 
-    if is_authenticated(): 
+    if is_authenticated():
         role = get_user_role()
         icon = ROLE_ICONS.get(role, ":material/person:")
         # welcome message & logout button
@@ -48,22 +56,19 @@ with st.container(width=400, horizontal_alignment="center"):
         st.stop()
 
     login_tab, register_tab = st.tabs(["Login", "Register"])
-    
+
     with login_tab:
         st.subheader("Login")
         with st.form("login_form"):
             username = st.text_input("Username", key="login_username")
-            password = st.text_input(
-                "Password", type="password", key="login_password"
-            )
+            password = st.text_input("Password", type="password", key="login_password")
             submitted = st.form_submit_button("Login")
 
         if submitted:
             if not authenticate_user(username, password):
                 st.error("Login failed. Please try again.")
-            else: 
+            else:
                 st.rerun()
-
 
     with register_tab:
         st.subheader("Create an Account")
@@ -81,4 +86,3 @@ with st.container(width=400, horizontal_alignment="center"):
                 st.success("Passwords match! Registration can continue.")
             else:
                 st.error("Passwords do not match. Please try again.")
-

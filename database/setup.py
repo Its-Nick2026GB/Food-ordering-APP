@@ -1,6 +1,9 @@
-import streamlit as st
 import sqlite3
-from database.users import create_users_table, seed_users, SEED_USERS
+
+import streamlit as st
+
+from database.users import SEED_USERS, create_users_table, seed_users
+
 
 # setup and cache database so it persists while app as active
 @st.cache_resource
