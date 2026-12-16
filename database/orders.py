@@ -43,10 +43,13 @@ def create_order(user_id: int, items: list, total: float) -> int:
 
 def get_customer_orders(user_id: int) -> list:
     conn = get_db()
-    cursor = conn.execute(
-        "SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC",
-        (user_id,),
-    )
+    cursor = conn.execute("""
+        SELECT orders.*, users.username
+        FROM orders
+        JOIN users ON orders.user_id = users.id
+        WHERE orders.user_id = ?
+        ORDER BY orders.created_at DESC
+    """, (user_id,))
     orders = cursor.fetchall()
     return [dict(order) for order in orders]
 
