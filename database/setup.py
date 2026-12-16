@@ -10,7 +10,7 @@ from database.orders import init_orders_table
 def setup_db():
     conn = sqlite3.connect("food_ordering.db", check_same_thread=False)
     conn.row_factory = sqlite3.Row
-    st.session_state["db"] = conn
+    # st.session_state["db"] = conn
 
     create_users_table()
     seed_users(SEED_USERS)
