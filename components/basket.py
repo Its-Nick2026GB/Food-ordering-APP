@@ -136,6 +136,8 @@ def render_order_button() -> None:
         # check if logged in
         if not is_authenticated():
             st.toast("Login before placing order", icon="🚨")
+            st.switch_page("app_pages/login.py")
+
             return
         
         # check if user is a customer
