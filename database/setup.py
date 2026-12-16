@@ -12,7 +12,7 @@ def setup_db():
     conn.row_factory = sqlite3.Row
     # st.session_state["db"] = conn
 
-    create_users_table()
-    seed_users(SEED_USERS)
-    init_orders_table()
+    # create_users_table()
+    # seed_users(SEED_USERS)
+    # init_orders_table()
     return conn

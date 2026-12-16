@@ -1,6 +1,8 @@
 import streamlit as st
 
 from database.setup import setup_db
+from database.users import SEED_USERS, create_users_table, seed_users
+from database.orders import init_orders_table
 
 # Page configuration
 st.set_page_config(page_title="Food Delivery App", page_icon="🍔", layout="wide")
@@ -8,6 +10,9 @@ st.set_page_config(page_title="Food Delivery App", page_icon="🍔", layout="wid
 # Database initialisation
 conn = setup_db()
 st.session_state["db"] = conn
+create_users_table()
+seed_users(SEED_USERS)
+init_orders_table()
 
 # Setup App Pages
 page = st.navigation(
