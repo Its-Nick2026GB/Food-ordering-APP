@@ -33,7 +33,7 @@ if orders:
         [
             {
                 "Order ID": order["order_id"],
-                "Customer ID": order["user_id"],
+                "Customer": order["username"],
                 "Items": ", ".join(
                     item["name"] for item in json.loads(order["order_items"])
                 ),
