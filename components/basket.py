@@ -80,3 +80,11 @@ def empty_basket() -> None:
     basket = get_basket()
     basket.clear()
     st.rerun(scope="app")
+
+def order_items() -> None:
+    basket = get_basket()
+    # toast sucess! ordered items
+    # display order number
+    # popover with reciept, and link to orders page
+
+    empty_basket()

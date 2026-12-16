@@ -7,6 +7,8 @@ from database.users import (
     get_user_role,
     is_authenticated,
     logout_user,
+    user_exists,
+    add_user
 )
 
 # Page info for setup
@@ -37,6 +39,19 @@ ROLE_ICONS = {
     "kitchen": ":material/skillet:",
     "customer": ":material/person:",
 }
+# Helper functions
+def register_new_user(user: dict) -> bool:
+    if is_authenticated(): 
+        st.error("Cannot register new user when logged in") 
+        return False
+
+    if user_exists(user["username"]): 
+        st.error("Username taken")
+        return False
+
+    add_user(user["username"], user["email"], user["password"])
+    authenticate_user(user["username"], user["password"])
+    return True
 
 # Login Page
 with st.container(width=400, horizontal_alignment="center"):
@@ -70,19 +85,39 @@ with st.container(width=400, horizontal_alignment="center"):
             else:
                 st.rerun()
 
-    with register_tab:
-        st.subheader("Create an Account")
-        name = st.text_input("Full name", key="register_name")
-        new_email = st.text_input("Email address", key="register_email")
-        new_password = st.text_input(
-            "Create password", type="password", key="register_password"
-        )
-        confirm_password = st.text_input(
-            "Confirm password", type="password", key="confirm_password"
-        )
-        # check password inputs match
-        if st.button("Register", key="register_button"):
-            if new_password == confirm_password:
-                st.success("Passwords match! Registration can continue.")
-            else:
-                st.error("Passwords do not match. Please try again.")
+        with register_tab:
+            st.subheader("Create an Account")
+
+            with st.form("register_form"):
+                username = st.text_input("Username", key="register_username")
+                new_email = st.text_input("Email address", key="register_email")
+
+                new_password = st.text_input(
+                    "Create password",
+                    type="password",
+                    key="register_password",
+                )
+
+                confirm_password = st.text_input(
+                    "Confirm password",
+                    type="password",
+                    key="confirm_password",
+                )
+
+                submitted = st.form_submit_button("Register")
+
+            if submitted:
+                if new_password != confirm_password:
+                    st.error("Passwords do not match. Please try again.")
+                elif not all([username, new_email, new_password]):
+                    st.error("Please complete all fields.")
+                else:
+                    user = {
+                        "username": username,
+                        "email": new_email,
+                        "password": new_password,
+                    }
+
+                    if register_new_user(user):
+                        st.success("Account created successfully!")
+                        st.rerun()

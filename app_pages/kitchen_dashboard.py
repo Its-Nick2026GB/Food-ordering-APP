@@ -23,3 +23,9 @@ setup_page(PAGE_INFO)
 render_header(PAGE_INFO)
 
 st.info("🤷 Looks like there are no orders..", width="stretch")
+
+# TO-DO: Rename page to Orders, 
+# What information displayed and action possible, depends on user 'role'
+# Customer can only see their orders
+# Kitchen can see all orders
+# add foreign key to users table, with order numbers
