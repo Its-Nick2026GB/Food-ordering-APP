@@ -62,7 +62,7 @@ pip install -r requirements.txt
 Ensure your virtual environment is activated, then run:
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
 ```
 
 The application will open in your web browser.
