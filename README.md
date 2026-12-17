@@ -8,23 +8,25 @@ through a user-friendly interface.
 
 ## 1. Project Purpose
 
-The purpose of this application is to provide a simply tool for
-ordering food, adjusting menu and calculate the total price of the
-food ordered.
+The purpose of this application is to provide a simply tool for 
+ordering food online, add food items to the basket, and calculate 
+the total price of thefood ordered
 
 ## 2. Main Features
 
-- Food order input
-- Addition all the food items
-- Display total bill
-- Adjust menu
+- Sign-up
+- Login
+- Select food items
+- Order food items
+- Display total bill and other details
+- Logout
 
 
 ## 3. Technical Requirements
 
-- Programming language: Python
+- Programming language: Python and CSS
 - User interface: Streamlit
-- Database: SQLite
+- Database: SQLite3
 - Development environment: GitHub
 - Version control: GitHub
 - Hosting platform: Streamlit Community Cloud
@@ -34,6 +36,7 @@ food ordered.
 1. Install Python 3.
 2. Clone or download the GitHub repository.
 3. Open the project folder in a terminal.
+4. Install the required libraries.
 
 ## 5. Development Setup
 
@@ -70,18 +73,27 @@ To deactivate the virtual environment when finished:
 deactivate
 ```
 
+
 ## 7. How to Use the Application
 
-1. Adjust the food items
-2. Select the food items
-3. Place the order.
-4. View the total bill.
+1. Sign up and Register.
+2. Log in.
+3. Go to the menu page and select food items.
+4. Check the basket to finalize food order.
+5. Order the food.
+6. Track your order.
 
 
 ## 8. Project Files
- - app.py - Main application source code.
+ - app_pages - Main application source code.
  - requirements.txt - Required Python libraries.
  - README.md - Project documentation.
+ - database - Main data maintainance source code, stores, maintain and share data.
+ - .devcontainer - Configures reproducible containerized development environments.
+ - assets - reusable assets and images.
+ - components - reusable user interface building blocks.
+ - .gitignore - tells git which files to ignore.
+ - streamlit_app.py - main entry script for streamlit app.
 
 ## 9. Deployment
 
@@ -93,14 +105,14 @@ Application link: https://food-ordering-app-gmovhjwczw7buyuciwzizz.streamlit.app
 ## 10. Limitations
 
 - Doesn't have a discount function.
-- Does not store previous bill results.
-- The customer review section doesn't have option to comment.
+- Cannot adjust the food items ordered.
+- There is no customer food review page.
 
 ## 11. Future Improvements
 
 - Add discount function.
-- Add a comment feature for the customers to give reveiws.
-- Store data of all the bills.
+- Add a feature for the customers to give reveiws.
+- Add a way to adjust the food even after ordering.
 
 ## 12. Maintenance
 
